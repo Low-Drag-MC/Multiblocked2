@@ -300,7 +300,7 @@ public class MBDMultiblockMachine extends MBDMachine implements IMultiController
      * Used for the client side notification, it will be called when parts in the sever side are updated.
      */
     @SuppressWarnings("unused")
-    protected void onPartsUpdated(BlockPos[] newValue, BlockPos[] oldValue) {
+    protected void onPartsUpdated(BlockPos[] oldValue, BlockPos[] newValue) {
         parts.clear();
         for (var pos : newValue) {
             IMultiPart.ofPart(getLevel(), pos).ifPresent(parts::add);

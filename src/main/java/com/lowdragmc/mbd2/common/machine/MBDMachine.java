@@ -117,7 +117,7 @@ public class MBDMachine implements IMachine, IAnimationSource, IBlockEntityManag
     private Component customName = null;
     @Persisted
     @DescSynced
-    @UpdateListener(methodName = "updateCustomData")
+    @UpdateListener(methodName = "onCustomDataSynced")
     @Setter
     private CompoundTag customData = new CompoundTag();
     @Persisted
@@ -140,7 +140,7 @@ public class MBDMachine implements IMachine, IAnimationSource, IBlockEntityManag
     @Nonnull
     @Persisted
     @DescSynced
-    @UpdateListener(methodName = "updateState")
+    @UpdateListener(methodName = "onMachineStateSynced")
     private String machineState;
     @Getter
     private final List<ITrait> additionalTraits = new ArrayList<>();
@@ -623,6 +623,22 @@ public class MBDMachine implements IMachine, IAnimationSource, IBlockEntityManag
                 updateState(newState, oldState);
             }
         }
+    }
+
+    /**
+     * Client side: LDLib2 calls an {@link UpdateListener} with {@code (oldValue, newValue)}.
+     */
+    @SuppressWarnings("unused")
+    private void onCustomDataSynced(CompoundTag oldValue, CompoundTag newValue) {
+        updateCustomData(newValue, oldValue);
+    }
+
+    /**
+     * Client side: LDLib2 calls an {@link UpdateListener} with {@code (oldValue, newValue)}.
+     */
+    @SuppressWarnings("unused")
+    private void onMachineStateSynced(String oldValue, String newValue) {
+        updateState(newValue, oldValue);
     }
 
     public void updateCustomData(CompoundTag newValue, CompoundTag oldValue) {

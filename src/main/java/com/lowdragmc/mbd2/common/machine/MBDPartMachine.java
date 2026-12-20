@@ -218,7 +218,7 @@ public class MBDPartMachine extends MBDMachine implements IMultiPart {
     }
 
     @SuppressWarnings("unused")
-    protected void onProxyWhileFormedDataUpdated(CompoundTag newValue, CompoundTag oldValue) {
+    protected void onProxyWhileFormedDataUpdated(CompoundTag oldValue, CompoundTag newValue) {
         loadProxyWhileFormedPredicateIdsFromData(newValue);
         notifyBlockUpdate();
         // the synced proxy state changed: invalidate so adjacent pipes re-resolve the proxied capabilities.
